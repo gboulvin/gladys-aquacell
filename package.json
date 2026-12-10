@@ -2,7 +2,7 @@
   "name": "gladys-aquacell",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Culligan AquaCell water softeners for Gladys Assistant: salt level, remaining autonomy, alerts.",
   "type": "module",
   "main": "index.js",
   "scripts": {

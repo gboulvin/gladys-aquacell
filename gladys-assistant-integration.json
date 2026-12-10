@@ -3,177 +3,455 @@
   "type": "device",
   "name": "AquaCell",
   "description": {
-    "en": "Culligan AquaCell water softeners: salt level, remaining autonomy, alerts",
-    "fr": "Intégration AquaCell pour Gladys Assistant.",
-    "de": "AquaCell-Integration für Gladys Assistant.",
-    "es": "Integración de AquaCell para Gladys Assistant."
+    "en": "Culligan AquaCell softeners: salt level, autonomy and alerts",
+    "fr": "Adoucisseurs Culligan AquaCell : niveau de sel, autonomie et alertes",
+    "de": "Culligan-AquaCell-Enthärter: Salzstand, Reichweite und Warnungen",
+    "es": "Descalcificadores Culligan AquaCell: nivel de sal, autonomía y alertas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-aquacell:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-aquacell/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the email and password of your AquaCell app (with the i-Lid). The softeners of the account are found automatically.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre application AquaCell (avec l'i-Lid). Les adoucisseurs du compte sont trouvés automatiquement.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihrer AquaCell-App (mit i-Lid) an. Die Enthärter des Kontos werden automatisch gefunden.",
+        "es": "Inicie sesión con el correo y la contraseña de su app AquaCell (con i-Lid). Los descalcificadores de la cuenta se encuentran automáticamente."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/aquacell/",
+          "label": {
+            "en": "Home Assistant integration (reference)",
+            "fr": "Intégration Home Assistant (référence)",
+            "de": "Home-Assistant-Integration (Referenz)",
+            "es": "Integración de Home Assistant (referencia)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your AquaCell account.",
+        "fr": "E-mail de votre compte AquaCell.",
+        "de": "E-Mail Ihres AquaCell-Kontos.",
+        "es": "Correo de su cuenta AquaCell."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Password of your AquaCell account (stored by Gladys, never logged).",
+        "fr": "Mot de passe de votre compte AquaCell (stocké par Gladys, jamais journalisé).",
+        "de": "Passwort Ihres AquaCell-Kontos (von Gladys gespeichert, nie protokolliert).",
+        "es": "Contraseña de su cuenta AquaCell (guardada por Gladys, nunca registrada)."
+      },
+      "required": true
     },
     {
-      "key": "unit",
+      "key": "brand",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Brand",
+        "fr": "Marque",
+        "de": "Marke",
+        "es": "Marca"
+      },
+      "description": {
+        "en": "The app you use: AquaCell or Harvey.",
+        "fr": "L'application utilisée : AquaCell ou Harvey.",
+        "de": "Die verwendete App: AquaCell oder Harvey.",
+        "es": "La app que usa: AquaCell o Harvey."
+      },
       "required": false,
-      "default": "celsius",
+      "default": "aquacell",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "aquacell",
+          "label": {
+            "en": "AquaCell",
+            "fr": "AquaCell",
+            "de": "AquaCell",
+            "es": "AquaCell"
+          }
+        },
+        {
+          "value": "harvey",
+          "label": {
+            "en": "Harvey",
+            "fr": "Harvey",
+            "de": "Harvey",
+            "es": "Harvey"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (softeners report a few times a day).",
+        "fr": "Fréquence de lecture du cloud, en secondes (les adoucisseurs remontent quelques fois par jour).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (Enthärter melden sich mehrmals täglich).",
+        "es": "Frecuencia de lectura de la nube, en segundos (los equipos informan varias veces al día)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 900,
+      "min": 300,
+      "max": 86400
+    },
+    {
+      "key": "low_salt_days",
+      "type": "number",
+      "label": {
+        "en": "Low salt threshold (days)",
+        "fr": "Seuil de sel bas (jours)",
+        "de": "Schwelle für wenig Salz (Tage)",
+        "es": "Umbral de sal baja (días)"
+      },
+      "description": {
+        "en": "The low_salt scene trigger fires when the remaining autonomy falls to this many days.",
+        "fr": "Le déclencheur low_salt part quand l'autonomie restante descend à ce nombre de jours.",
+        "de": "Der Szenen-Auslöser low_salt feuert, wenn die Restreichweite auf diese Tage fällt.",
+        "es": "El disparador low_salt se activa cuando la autonomía restante baja a estos días."
+      },
+      "required": false,
+      "default": 14,
+      "min": 1,
+      "max": 90
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "low_salt",
+      "label": {
+        "en": "Salt running low",
+        "fr": "Sel bientôt épuisé",
+        "de": "Salz geht zur Neige",
+        "es": "Sal a punto de agotarse"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The remaining autonomy of a softener fell under the low salt threshold.",
+        "fr": "L'autonomie restante d'un adoucisseur est passée sous le seuil de sel bas.",
+        "de": "Die Restreichweite eines Enthärters liegt unter der Schwelle für wenig Salz.",
+        "es": "La autonomía restante de un descalcificador bajó del umbral de sal baja."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Softener name",
+            "fr": "Nom de l'adoucisseur",
+            "de": "Name des Enthärters",
+            "es": "Nombre del descalcificador"
+          }
+        },
+        {
+          "key": "days_left",
+          "type": "number",
+          "label": {
+            "en": "Remaining autonomy (days)",
+            "fr": "Autonomie restante (jours)",
+            "de": "Restreichweite (Tage)",
+            "es": "Autonomía restante (días)"
+          }
+        },
+        {
+          "key": "salt_left_percent",
+          "type": "number",
+          "label": {
+            "en": "Salt level, left (%)",
+            "fr": "Niveau de sel gauche (%)",
+            "de": "Salzstand links (%)",
+            "es": "Nivel de sal izq. (%)"
+          }
+        },
+        {
+          "key": "salt_right_percent",
+          "type": "number",
+          "label": {
+            "en": "Salt level, right (%)",
+            "fr": "Niveau de sel droit (%)",
+            "de": "Salzstand rechts (%)",
+            "es": "Nivel de sal der. (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lid_removed",
+      "label": {
+        "en": "i-Lid removed",
+        "fr": "i-Lid retiré",
+        "de": "i-Lid entfernt",
+        "es": "i-Lid retirada"
+      },
+      "description": {
+        "en": "The i-Lid is no longer in place on a softener.",
+        "fr": "L'i-Lid n'est plus en place sur un adoucisseur.",
+        "de": "Der i-Lid sitzt bei einem Enthärter nicht mehr an seinem Platz.",
+        "es": "La i-Lid ya no está colocada en un descalcificador."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Softener name",
+            "fr": "Nom de l'adoucisseur",
+            "de": "Name des Enthärters",
+            "es": "Nombre del descalcificador"
+          }
+        },
+        {
+          "key": "days_left",
+          "type": "number",
+          "label": {
+            "en": "Remaining autonomy (days)",
+            "fr": "Autonomie restante (jours)",
+            "de": "Restreichweite (Tage)",
+            "es": "Autonomía restante (días)"
+          }
+        },
+        {
+          "key": "salt_left_percent",
+          "type": "number",
+          "label": {
+            "en": "Salt level, left (%)",
+            "fr": "Niveau de sel gauche (%)",
+            "de": "Salzstand links (%)",
+            "es": "Nivel de sal izq. (%)"
+          }
+        },
+        {
+          "key": "salt_right_percent",
+          "type": "number",
+          "label": {
+            "en": "Salt level, right (%)",
+            "fr": "Niveau de sel droit (%)",
+            "de": "Salzstand rechts (%)",
+            "es": "Nivel de sal der. (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "softener_offline",
+      "label": {
+        "en": "Softener offline",
+        "fr": "Adoucisseur hors ligne",
+        "de": "Enthärter offline",
+        "es": "Descalcificador sin conexión"
+      },
+      "description": {
+        "en": "A softener has not reported to the cloud for 48 hours.",
+        "fr": "Un adoucisseur n'a pas donné de nouvelles au cloud depuis 48 heures.",
+        "de": "Ein Enthärter hat sich seit 48 Stunden nicht in der Cloud gemeldet.",
+        "es": "Un descalcificador no informa a la nube desde hace 48 horas."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Softener name",
+            "fr": "Nom de l'adoucisseur",
+            "de": "Name des Enthärters",
+            "es": "Nombre del descalcificador"
+          }
+        },
+        {
+          "key": "days_left",
+          "type": "number",
+          "label": {
+            "en": "Remaining autonomy (days)",
+            "fr": "Autonomie restante (jours)",
+            "de": "Restreichweite (Tage)",
+            "es": "Autonomía restante (días)"
+          }
+        },
+        {
+          "key": "salt_left_percent",
+          "type": "number",
+          "label": {
+            "en": "Salt level, left (%)",
+            "fr": "Niveau de sel gauche (%)",
+            "de": "Salzstand links (%)",
+            "es": "Nivel de sal izq. (%)"
+          }
+        },
+        {
+          "key": "salt_right_percent",
+          "type": "number",
+          "label": {
+            "en": "Salt level, right (%)",
+            "fr": "Niveau de sel droit (%)",
+            "de": "Salzstand rechts (%)",
+            "es": "Nivel de sal der. (%)"
+          }
+        },
+        {
+          "key": "hours_since_update",
+          "type": "number",
+          "label": {
+            "en": "Hours since last report",
+            "fr": "Heures depuis le dernier message",
+            "de": "Stunden seit letzter Meldung",
+            "es": "Horas desde el último informe"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_softeners",
+      "label": {
+        "en": "Refresh the softeners",
+        "fr": "Rafraîchir les adoucisseurs",
+        "de": "Enthärter aktualisieren",
+        "es": "Actualizar los descalcificadores"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the AquaCell cloud now.",
+        "fr": "Lit le cloud AquaCell maintenant.",
+        "de": "Liest die AquaCell-Cloud jetzt.",
+        "es": "Lee la nube de AquaCell ahora."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "softeners",
+          "type": "number",
+          "label": {
+            "en": "Softeners found",
+            "fr": "Adoucisseurs trouvés",
+            "de": "Gefundene Enthärter",
+            "es": "Descalcificadores encontrados"
+          }
+        },
+        {
+          "key": "lowest_autonomy_days",
+          "type": "number",
+          "label": {
+            "en": "Lowest autonomy (days)",
+            "fr": "Autonomie minimale (jours)",
+            "de": "Niedrigste Reichweite (Tage)",
+            "es": "Autonomía mínima (días)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "salt_status",
+      "label": {
+        "en": "Salt status",
+        "fr": "État du sel",
+        "de": "Salzstatus",
+        "es": "Estado de la sal"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Salt level and remaining autonomy of your softeners, with a refresh button.",
+        "fr": "Niveau de sel et autonomie restante de vos adoucisseurs, avec un bouton de rafraîchissement.",
+        "de": "Salzstand und Restreichweite Ihrer Enthärter, mit Aktualisieren-Schaltfläche.",
+        "es": "Nivel de sal y autonomía restante de sus descalcificadores, con botón de actualización."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 60
     }
   ]
 }

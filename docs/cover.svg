@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b4f8a"/>
+      <stop offset="1" stop-color="#0e8fc7"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe9ff"/>
+      <stop offset="1" stop-color="#3fb4ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- waves -->
+  <path d="M0 440 Q100 410 200 440 T400 440 T600 440 T800 440 V534 H0 Z" fill="#ffffff" opacity="0.10"/>
+  <path d="M0 475 Q100 445 200 475 T400 475 T600 475 T800 475 V534 H0 Z" fill="#ffffff" opacity="0.12"/>
+  <!-- water drop -->
+  <path d="M230 70 C230 70 140 175 140 240 A90 90 0 0 0 320 240 C320 175 230 70 230 70 Z" fill="url(#drop)"/>
+  <path d="M185 235 A48 48 0 0 0 220 292" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  <!-- salt crystals -->
+  <g fill="#ffffff" stroke="#0b4f8a" stroke-width="4" stroke-linejoin="round">
+    <rect x="95" y="345" width="46" height="46" rx="6" transform="rotate(-12 118 368)"/>
+    <rect x="160" y="360" width="38" height="38" rx="5" transform="rotate(10 179 379)"/>
+    <rect x="222" y="342" width="52" height="52" rx="6" transform="rotate(-4 248 368)"/>
+    <rect x="292" y="362" width="36" height="36" rx="5" transform="rotate(16 310 380)"/>
+  </g>
+  <!-- title -->
+  <text x="400" y="190" font-family="Helvetica, Arial, sans-serif" font-size="108" font-weight="700" fill="#ffffff">AquaCell</text>
+  <text x="404" y="250" font-family="Helvetica, Arial, sans-serif" font-size="32" fill="#d8f1ff">Water softener · salt · autonomy</text>
+  <!-- salt gauge -->
+  <rect x="404" y="290" width="330" height="26" rx="13" fill="#ffffff" opacity="0.25"/>
+  <rect x="404" y="290" width="210" height="26" rx="13" fill="#ffffff"/>
+  <text x="404" y="352" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#d8f1ff">for Gladys Assistant</text>
+</svg>
